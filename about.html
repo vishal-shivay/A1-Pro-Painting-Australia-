@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – A1 Pro Painting Pty Ltd</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #0d1b3e;
+      --navy-mid: #162150;
+      --navy-dark: #0a1428;
+      --gold: #f5c518;
+      --gold-dark: #d4a800;
+      --white: #ffffff;
+      --text-light: #c8cfe0;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(13, 27, 62, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    
+    .nav-cta:hover {
+      background: var(--gold-dark);
+    }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 140px 5% 80px;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, var(--navy-dark) 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(245, 197, 24, 0.1) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .page-hero h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .page-hero p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 24px auto 0;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 90px 5%;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── STORY ── */
+    .story {
+      background: var(--navy-dark);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .story-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .story-img {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .story-img img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-img.tall {
+      grid-row: span 2;
+    }
+
+    .story-img.tall img {
+      height: 412px;
+    }
+
+    .story-text p {
+      color: var(--text-light);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-highlight {
+      background: linear-gradient(145deg, #162150, #0d1b3e);
+      border-left: 3px solid var(--gold);
+      padding: 20px 24px;
+      border-radius: 2px;
+      margin: 28px 0;
+      font-size: 1.05rem;
+      color: var(--white);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--gold);
+      padding: 48px 5%;
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0 20px;
+      border-right: 1px solid rgba(13, 27, 62, 0.2);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(13, 27, 62, 0.7);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* ── TEAM / OWNER ── */
+    .team {
+      background: var(--navy-mid);
+    }
+
+    .team-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .team-photo {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-photo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(13, 27, 62, 0.95), transparent);
+      padding: 32px 28px 24px;
+    }
+
+    .team-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .team-role {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .team-content p {
+      color: var(--text-light);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .team-values {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      background: rgba(13, 27, 62, 0.5);
+      border-left: 2px solid var(--gold);
+      border-radius: 2px;
+    }
+
+    .value-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .value-item h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .value-item p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    /* ── WHY CHOOSE ── */
+    .why {
+      background: var(--navy-dark);
+    }
+
+    .why-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .why-header .section-sub {
+      margin: 0 auto;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: linear-gradient(145deg, #162150, #0d1b3e);
+      border: 1px solid rgba(245, 197, 24, 0.12);
+      border-radius: 4px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .why-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .why-card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .why-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    /* ── GALLERY STRIP ── */
+    .gallery-strip {
+      background: var(--navy);
+      overflow: hidden;
+    }
+
+    .gallery-strip-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .strip-item {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .strip-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .strip-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 27, 62, 0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .strip-item:hover .strip-overlay {
+      opacity: 1;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--navy-mid);
+    }
+
+    .test-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .test-card {
+      background: linear-gradient(145deg, #0d1b3e, #162150);
+      border: 1px solid rgba(245, 197, 24, 0.12);
+      border-radius: 4px;
+      padding: 32px 28px;
+      position: relative;
+    }
+
+    .test-quote {
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.25;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 16px;
+      left: 20px;
+    }
+
+    .test-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      padding-top: 20px;
+    }
+
+    .test-text {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .test-author {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .test-role {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .certs {
+      background: var(--navy-dark);
+    }
+
+    .certs-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .certs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .cert-item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      background: linear-gradient(145deg, #162150, #0d1b3e);
+      border: 1px solid rgba(245, 197, 24, 0.15);
+      border-radius: 4px;
+    }
+
+    .cert-badge {
+      width: 48px;
+      height: 48px;
+      background: rgba(245, 197, 24, 0.1);
+      border: 1px solid rgba(245, 197, 24, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .cert-item h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .cert-item p {
+      font-size: 0.83rem;
+      color: var(--text-light);
+    }
+
+    .certs-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .certs-visual-item {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .certs-visual-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .certs-visual-item:first-child {
+      grid-column: span 2;
+    }
+
+    .certs-visual-item:first-child img {
+      height: 220px;
+    }
+
+    /* ── CTA ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      padding: 80px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255, 255, 255, 0.04) 40px, rgba(255, 255, 255, 0.04) 80px);
+    }
+
+    .cta-banner h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-banner p {
+      color: rgba(13, 27, 62, 0.75);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-btn-dark {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 16px 40px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .cta-btn-dark:hover {
+      background: #0a1428;
+    }
+
+    .cta-btn-outline {
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 14px 36px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .cta-btn-outline:hover {
+      background: rgba(13, 27, 62, 0.1);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060f20;
+      padding: 60px 5% 30px;
+      border-top: 2px solid rgba(245, 197, 24, 0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      background: rgba(245, 197, 24, 0.1);
+      border: 1px solid rgba(245, 197, 24, 0.3);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .social-link:hover {
+      background: rgba(245, 197, 24, 0.2);
+    }
+
+    /* ── FLOAT ── */
+    .float-phone {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 888;
+      background: var(--gold);
+      color: var(--navy);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 20px rgba(245, 197, 24, 0.5);
+      text-decoration: none;
+      transition: transform 0.2s;
+      animation: pulse 2s infinite;
+    }
+
+    .float-phone:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 20px rgba(245, 197, 24, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 4px 40px rgba(245, 197, 24, 0.8);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .team-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .team-photo img {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 900px) {
+
+      .story-layout,
+      .certs-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .strip-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(13, 27, 62, 0.2);
+        padding-bottom: 20px;
+      }
+
+      .stat-item:last-child {
+        border-bottom: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-images {
+        grid-template-columns: 1fr;
+      }
+
+      .story-img.tall img,
+      .story-img img {
+        height: 220px;
+      }
+
+      .story-img.tall {
+        grid-row: span 1;
+      }
+    }
+
+    /* HAMBURGER BUTTON */
+    .menu-toggle {
+      display: none;
+      width: 30px;
+      height: 22px;
+      position: relative;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .menu-toggle span {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: var(--gold);
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    /* 3 bars */
+    .menu-toggle span:nth-child(1) {
+      top: 0;
+    }
+
+    .menu-toggle span:nth-child(2) {
+      top: 9px;
+    }
+
+    .menu-toggle span:nth-child(3) {
+      bottom: 0;
+    }
+
+    /* CROSS ANIMATION */
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg);
+      top: 9px;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+      bottom: 10px;
+    }
+
+    /* MOBILE NAV */
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      /* MOBILE NAV BASE */
+      @media (max-width: 900px) {
+        .nav-links {
+          position: absolute;
+          top: 72px;
+          left: 0;
+          width: 100%;
+          background: var(--navy);
+
+          flex-direction: column;
+          align-items: center;
+          gap: 20px;
+          padding: 20px 0;
+
+          /* animation setup */
+          transform: translateY(-20px);
+          opacity: 0;
+          pointer-events: none;
+
+          transition: all 0.35s ease;
+        }
+
+        .nav-links.active {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+    }
+
+    .menu-toggle span {
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+      bottom: 9px;
+    }
+
+    .mobile-call a {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      border-radius: 4px;
+      margin-top: 10px;
+      padding: 10px 25px;
+      display: none;
+    }
+
+    /* Mobile styling */
+    @media (max-width: 900px) {
+      .mobile-call a {
+        display: block;
+        width: 100%;
+        margin: 10px auto 0;
+        padding: 14px;
+        text-align: center;
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">A1 <span>PRO PAINTING</span></a>
+    <div class="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Our Work</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="mobile-call">
+  <a href="tel:+61423794300">📞 Call Now</a>
+</li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Free Quote</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="hero-grid"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a> ◆ About Us</div>
+      <h1>About <em>A1 Pro Painting</em></h1>
+      <p>A family-run painting business built on honesty, craftsmanship and a genuine commitment to delivering results
+        that exceed expectations — every single time.</p>
+      <div class="gold-line"></div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">WA</div>
+        <div class="stat-label">Wide Service Coverage</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUR STORY -->
+  <section class="story">
+    <div class="story-layout">
+      <div class="story-images">
+        <div class="story-img tall">
+          <img src="./images/nice-1.jpeg" alt="A1 Pro Painting team at work">
+        </div>
+        <div class="story-img">
+          <img src="./images/nice-2.jpeg" alt="Commercial project">
+        </div>
+        <div class="story-img">
+          <img src="./images/nice-3.jpeg" alt="Residential project">
+        </div>
+      </div>
+      <div class="story-text">
+        <div class="section-tag">Our Story</div>
+        <h2 class="section-title">Built on Brushstrokes & Integrity</h2>
+        <p>A1 Pro Painting Pty Ltd was founded with one mission — to bring the highest standard of painting to homes and
+          businesses across Western Australia. What started as a small operation has grown into one of Perth's most
+          trusted painting companies, built on word-of-mouth recommendations and repeat clients.</p>
+        <div class="story-highlight">
+          "We don't just paint walls — we take pride in every surface we touch. Our reputation is everything, and we
+          protect it by doing quality work, every time."
+          <br><br>— Deep, Founder & Director
+        </div>
+        <p>From our first residential project to large commercial fit-outs and new-build developments across the Perth
+          metro and regional WA, we've maintained the same commitment: show up on time, do the job right, and leave the
+          place better than we found it.</p>
+        <p>We are fully licensed, insured and experienced across all painting disciplines — from delicate cornice work
+          in luxury homes to industrial-grade coatings in warehouses and schools. Every project, no matter the size,
+          gets the A1 treatment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET THE TEAM / OWNER -->
+  <!-- <section class="team">
+    <div class="team-layout">
+      <div class="team-photo">
+        <img src="WhatsApp_Image_2026-04-24_at_15_55_.jpeg" alt="Deep — Founder of A1 Pro Painting">
+        <div class="team-photo-overlay">
+          <div class="team-name">Deep</div>
+          <div class="team-role">Founder & Director</div>
+        </div>
+      </div>
+      <div class="team-content">
+        <div class="section-tag">Meet the Owner</div>
+        <h2 class="section-title">The Person Behind the Brand</h2>
+        <p>Deep founded A1 Pro Painting with a simple belief — that quality painting should be accessible, affordable
+          and delivered with genuine care. With over a decade of hands-on experience across residential, commercial and
+          new-build projects, Deep leads every job with the same dedication he'd bring to his own home.</p>
+        <p>When you hire A1 Pro Painting, you're not dealing with a faceless corporation. You're working directly with
+          Deep and his trusted team — people who take real pride in their craft and who won't walk away until you're
+          100% satisfied with the result.</p>
+        <p>Deep personally oversees every project to ensure quality standards are maintained from start to finish. His
+          attention to detail, honest communication and commitment to keeping clients informed has earned A1 Pro
+          Painting a loyal base of repeat customers and new referrals every week.</p>
+        <div class="team-values">
+          <div class="value-item">
+            <span class="value-icon">🤝</span>
+            <div>
+              <h4>Honesty First</h4>
+              <p>Clear communication, transparent pricing — no surprises, ever.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">🎯</span>
+            <div>
+              <h4>Detail Obsessed</h4>
+              <p>We sweat the small stuff — clean edges, smooth finishes, perfect cut-ins.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">⏱️</span>
+            <div>
+              <h4>On-Time, Every Time</h4>
+              <p>We respect your time and your schedule. No no-shows, no delays without notice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- WHY CHOOSE US -->
+  <section class="why">
+    <div class="why-header">
+      <div class="section-tag">Why A1 Pro Painting</div>
+      <h2 class="section-title">The A1 Difference</h2>
+      <p class="section-sub">Here's what sets us apart from every other painter in Perth.</p>
+    </div>
+    <div class="why-grid">
+      <!-- <div class="why-card">
+      <span class="why-card-icon">🪪</span>
+      <h3>Fully Licensed & Insured</h3>
+      <p>Complete peace of mind. We are fully licensed painters and carry comprehensive public liability insurance on every job.</p>
+    </div> -->
+      <div class="why-card">
+        <span class="why-card-icon">💬</span>
+        <h3>Free Detailed Quotes</h3>
+        <p>We visit your site, assess the scope and provide a clear, itemised quote — at absolutely no cost or
+          obligation.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-card-icon">🎨</span>
+        <h3>Premium Paints Only</h3>
+        <p>We use industry-leading brands — Dulux, Taubmans, Solver — chosen specifically for WA's climate and
+          conditions.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-card-icon">🏆</span>
+        <h3>A1 Quality Guarantee</h3>
+        <p>We stand behind our work. If something isn't right, we'll fix it — no arguments, no excuses.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-card-icon">🧹</span>
+        <h3>Immaculate Clean-Up</h3>
+        <p>We protect your furniture, floors and fittings, and leave every site spotless at the end of each day.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-card-icon"><i class="fas fa-location-dot"></i></span>
+        <h3>WA-Wide Coverage</h3>
+        <p>Based in Perth but available across all of Western Australia. No job is too far for the right client.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY STRIP -->
+  <section class="gallery-strip">
+    <div class="gallery-strip-header">
+      <div class="section-tag">Our Portfolio</div>
+      <h2 class="section-title">A Glimpse of Our Work</h2>
+    </div>
+    <div class="strip-grid">
+      <div class="strip-item">
+        <img src="./images/good-1.jpeg" alt="Feature cladding">
+        <div class="strip-overlay"></div>
+      </div>
+      <div class="strip-item">
+        <img src="./images/good-10.jpeg" alt="New residential build">
+        <div class="strip-overlay"></div>
+      </div>
+      <div class="strip-item">
+        <img src="./images/good-2.jpeg" alt="Interior cornices">
+        <div class="strip-overlay"></div>
+      </div>
+      <div class="strip-item">
+        <img src="./images/good-3.jpeg" alt="Door painting">
+        <div class="strip-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="test-header">
+      <div class="section-tag">What Clients Say</div>
+      <h2 class="section-title">Real Words, Real Results</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Absolutely flawless job on our new home. Deep and his team were professional from start to
+          finish — punctual, tidy and the quality of the paint finish is outstanding. Highly recommend.</p>
+        <div class="test-author">Sarah M.</div>
+        <div class="test-role">Homeowner — Baldivis, WA</div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Used A1 Pro Painting for our commercial office fit-out. They worked around our business
+          hours, the result was incredible and they stayed on budget. We've already booked them for our next project.
+        </p>
+        <div class="test-author">James T.</div>
+        <div class="test-role">Business Owner — Perth CBD</div>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Best painter we've used in Perth. Competitive price, no hidden fees, incredible attention
+          to detail and they cleaned up perfectly after each day. Will be using them again without question.</p>
+        <div class="test-author">Priya K.</div>
+        <div class="test-role">Homeowner — Ellenbrook, WA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="certs">
+    <div class="certs-layout">
+      <div>
+        <div class="section-tag">Credentials</div>
+        <h2 class="section-title">Licensed, Insured & Trusted</h2>
+        <p class="section-sub" style="margin-bottom:0">Every member of the A1 Pro Painting team is trained, experienced
+          and committed to industry best practices.</p>
+        <div class="certs-list">
+          <!-- <div class="cert-item">
+          <div class="cert-badge">✅</div>
+          <div>
+            <h4>Fully Licensed Painting Contractor</h4>
+            <p>Registered and compliant with Western Australian building regulations.</p>
+          </div>
+        </div> -->
+          <div class="cert-item">
+            <div class="cert-badge">🛡️</div>
+            <div>
+              <h4>Public Liability Insurance</h4>
+              <p>Comprehensive coverage on every job — your property is always protected.</p>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-badge">🧪</div>
+            <div>
+              <h4>Safe Work Method Statements</h4>
+              <p>Full SWMS documentation provided for all commercial and construction sites.</p>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-badge">📋</div>
+            <div>
+              <h4>Builder & Developer Approved</h4>
+              <p>Trusted sub-contractor for new residential and commercial developments across Perth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="certs-visual">
+        <div class="certs-visual-item">
+          <img src="./images/img4.jpeg" alt="Commercial project">
+        </div>
+        <div class="certs-visual-item">
+          <img src="./images/interior.jpeg" alt="Feature cladding">
+        </div>
+        <div class="certs-visual-item">
+          <img src="./images/Residential.jpeg" alt="Alfresco ceiling">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Let's Work Together</h2>
+    <p>Contact A1 Pro Painting today for a free, no-obligation quote on your next project.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/91461565863" target="_blank" class="cta-btn-dark">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+      <a href="tel:0461565863" class="cta-btn-outline">📞 +61 423 794 300</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>A1 PRO PAINTING PTY LTD</h3>
+        <p>Perth's trusted painting specialists. Delivering premium quality finishes across Western Australia for
+          residential, commercial and new-build projects.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Residential Painting</a></li>
+          <li><a href="#services">Commercial Painting</a></li>
+          <li><a href="#services">New Buildings</a></li>
+          <li><a href="#services">Apartments & Units</a></li>
+          <li><a href="#services">Office Painting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0461565863">+61 423-794-300</a></li>
+          <li><a href="mailto:a1propaintingptyltd@gmail.com">a1propaintingptyltd@gmail.com</a></li>
+          <li><a href="#">Perth, Western Australia</a></li>
+          <li><a href="#">Mon–Sat: 7:30–5:30</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 A1 Pro Painting Pty Ltd. All rights reserved.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://instagram.com/a1propaintingptyltd" target="_blank" title="Instagram"><i
+            class="fab fa-instagram"></i></a>
+        <a class="social-link" href="mailto:a1propaintingptyltd@gmail.com" title="Email"><i class="fab fa-at"></i></a>
+        <a class="social-link" href="https://wa.me/61461565863" target="_blank" title="WhatsApp"><i
+            class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="tel:0461565863" class="float-phone" title="Call us now">📞</a>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      toggle.classList.toggle('active'); // animate icon
+      nav.classList.toggle('active');    // show/hide menu
+    });
+  </script>
+</body>
+
+</html>
